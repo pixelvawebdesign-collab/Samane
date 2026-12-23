@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Mona's Romantic Archive | Case File #18</title>
+    <title>پرونده عاشقانه سمانه | یادگاری تولد</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -300,7 +300,7 @@
         .time-label { font-family: var(--font-fa); font-size: 0.9rem; color: var(--text-muted); }
 
         /* ==========================================================================
-           6. MONA EDITION & ROMANTIC CARD
+           6. SAMANE EDITION & ROMANTIC CARD
            ========================================================================== */
         .edition-text {
             text-align: center; font-family: var(--font-typewriter); color: var(--glow-cyan);
@@ -528,6 +528,66 @@
             margin: 0 0 40px 0; letter-spacing: 3px; text-transform: uppercase; opacity: 0.7;
         }
 
+    
+        /* ==========================================================================
+           OPENING HEART RAIN — three-dimensional falling hearts
+           ========================================================================== */
+        #opening-heart-rain {
+            position: fixed;
+            inset: 0;
+            z-index: 4500;
+            overflow: hidden;
+            pointer-events: none;
+            perspective: 1100px;
+            transform-style: preserve-3d;
+            visibility: hidden;
+            opacity: 0;
+            background: radial-gradient(ellipse at 50% 35%, rgba(119, 18, 53, 0.16), transparent 68%);
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+        }
+        #opening-heart-rain.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .opening-heart {
+            position: absolute;
+            top: -16vh;
+            display: block;
+            line-height: 1;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: var(--heart-size);
+            font-weight: 900;
+            background: linear-gradient(145deg, #fff4f7 0%, #ff9bb5 24%, #ee3567 59%, #861331 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: #ef416e;
+            text-shadow: 1px 1px 0 #c51f50, 2px 2px 0 #a71943, 3px 3px 0 #841435;
+            filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.34));
+            transform-style: preserve-3d;
+            backface-visibility: visible;
+            animation: opening-heart-fall var(--heart-duration) cubic-bezier(.14, .66, .29, 1) var(--heart-delay) both;
+            will-change: transform, opacity;
+        }
+        @keyframes opening-heart-fall {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, -12vh, var(--heart-depth)) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(.55);
+            }
+            12% { opacity: .98; }
+            72% {
+                opacity: 1;
+                transform: translate3d(var(--heart-drift), 75vh, var(--heart-depth)) rotateX(520deg) rotateY(460deg) rotateZ(300deg) scale(1.08);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(var(--heart-drift), 116vh, 0) rotateX(760deg) rotateY(720deg) rotateZ(500deg) scale(.72);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #opening-heart-rain { display: none; }
+        }
+
     </style>
 </head>
 <body>
@@ -565,6 +625,9 @@
         <div class="typewriter-text" id="typewriter"></div>
     </div>
 
+    <!-- Three-dimensional heart rain, shown after the opening text animation -->
+    <div id="opening-heart-rain" aria-hidden="true"></div>
+
     <!-- Vault Door (Romantic Envelope/Gateway) -->
     <div id="vault-door-container">
         <div class="vault-door left"></div>
@@ -578,19 +641,19 @@
         
         <!-- Header Photo Placeholder -->
         <div class="header-photo-container reveal">
-            <img src="IMG_20260812_105919_998.jpg" alt="Mona Image Header" class="header-photo">
+            <img src="IMG_20260812_105919_998.jpg" alt="عکس سمانه" class="header-photo">
             <div class="tape tape-top-left"></div>
             <div class="tape tape-top-right"></div>
         </div>
 
         <h1 class="section-title">دفترچه خاطرات یک عاشق</h1>
-        <div class="section-subtitle">پرونده عشق - مونا</div>
+        <div class="section-subtitle">پرونده عشق - سمانه</div>
 
         <!-- Birthday Event / Countdown -->
         <section id="birthday-event-section">
             <div class="archive-date-label">
-                تاریخ تولد عشق من
-                <span>۲۳ مرداد</span>
+                تاریخ تولد سمانه
+                <span>۱۳۸۵/۱۰/۲</span>
             </div>
             
             <div id="countdown-wrapper">
@@ -615,9 +678,9 @@
             </div>
         </section>
 
-        <!-- MONA EDITION TEXT -->
+        <!-- SAMANE EDITION TEXT -->
         <div class="edition-text reveal">
-            Mona Love Edition
+            نسخهٔ ویژهٔ سمانه
         </div>
 
         <!-- ROMANTIC CASE FILE CARD -->
@@ -625,18 +688,18 @@
             <div class="confidential-ribbon">BELOVED</div>
             
             <div class="case-header">
-                <div class="case-title-en">CASE FILE #18 - MONA</div>
+                <div class="case-title-en">CASE FILE #<span id="case-number-en">20</span> - SAMANE</div>
                 <div class="case-subtitle-en">STATUS: FOREVER IN MY HEART</div>
             </div>
 
             <div class="case-box">
                 <div class="case-box-label">نام فرشته </div>
-                <div class="case-box-value">مونا</div>
+                <div class="case-box-value">سمانه</div>
             </div>
 
             <div class="case-box">
                 <div class="case-box-label">سن </div>
-                <div class="case-box-value">۱۸ سالگی</div>
+                <div class="case-box-value" id="person-age">۲۰ سالگی</div>
             </div>
 
             <div class="case-box">
@@ -645,7 +708,7 @@
             </div>
 
             <div class="case-desc">
-                کد پرونده: ۱۸. این پرونده حاوی دلایلی است که ثابت می‌کند وجود تو در این دنیا چقدر ارزشمند، امن و دوست‌داشتنی است و قلب من چقدر برای تو می‌تپد.
+                کد پرونده: <span id="case-number">۲۰</span>. این پرونده حاوی دلایلی است که ثابت می‌کند وجود تو در این دنیا چقدر ارزشمند، امن و دوست‌داشتنی است و قلب من چقدر برای تو می‌تپد.
             </div>
         </section>
 
@@ -681,7 +744,7 @@
                 <div class="journal-entry">
                     <div class="chapter-title">فصل سوم: روشنایی</div>
                     <div class="journal-text">
-                        ازاتو کد هایی که با عشق تلاش می کنی می کشی ، تا ذوقی که برای کارای من داری... شاید خودت ندونی، ولی خیلی از قشنگی‌های زندگی من از کنار تو بودن شروع شده. از اینکه همیشه برای چیزایی که دوست دارم ذوق می‌کنی، تا اینکه با بودنت خیلی از لحظه‌های زندگی قشنگ‌تر می‌شن، همه‌شون برای من باارزشن.  تو اون بچه‌ای هستی که هیچ‌وقت به دنیا ندیده ام ، ولی انگار همیشه یه گوشه از قلبم و جونم مال تو بوده. 💙✨️
+                        از تلاش‌هایی که برای روزای سخت زندگیت ساختی و حالت کنار من خوب شد ، تا ذوقی که برای کارای من داری... شاید خودت ندونی، ولی خیلی از قشنگی‌های زندگی من از کنار تو بودن شروع شده. از اینکه همیشه برای چیزایی که دوست دارم ذوق می‌کنی، تا اینکه با بودنت خیلی از لحظه‌های زندگی قشنگ‌تر می‌شن، همه‌شون برای من باارزشن.  تو اون بچه‌ای هستی که هیچ‌وقت به دنیا ندیده ام ، ولی انگار همیشه یه گوشه از قلبم و جونم مال تو بوده. 💙✨️
                     </div>
                 </div>
             </div>
@@ -691,7 +754,7 @@
                 <div class="journal-entry">
                     <div class="chapter-title">فصل چهارم: شکوفایی</div>
                     <div class="journal-text">
-                        وارد ۱۸ سالگی شدی... یه فصل جدید از زندگی که پر از رویاهای بزرگ‌تر، تجربه‌های تازه و موفقیت‌هاییه که منتظرن بهشون برسی.
+                        وارد <span id="timeline-age">۲۰</span> سالگی شدی... یه فصل جدید از زندگی که پر از رویاهای بزرگ‌تر، تجربه‌های تازه و موفقیت‌هاییه که منتظرن بهشون برسی.
                         توی این مسیر همیشه دنبال چیزایی برو که دوستشون داری. خوشحالم که می‌بینم بزرگ‌تر شدی و قدم به قدم داری دنیاتو می‌سازی. 🐣
                     </div>
                 </div>
@@ -775,7 +838,7 @@
                 و هرچقدر هم بزرگ بشی، یه گوشه از قلب من همیشه برای تو همون جای امنی می‌مونه که می‌تونی بهش برگردی.</div>
                 
                 <div class="letter-paragraph">تولدت مبارک، نفس من. 🫀<br>
-                امیدوارم هجده سالگی‌ت شروع تمام چیزهای قشنگی باشه که لیاقتشون رو داری.</div>
+                امیدوارم <span id="letter-age">۲۰ سالگی‌ت</span> شروع تمام چیزهای قشنگی باشه که لیاقتشون رو داری.</div>
                 
                 <div class="letter-signature">دوستت دارم، بیشتر از چیزی که بلد باشم با کلمه‌ها توضیحش بدم.</div>
             </div>
@@ -783,8 +846,8 @@
 
         <!-- LARGE HAPPY BIRTHDAY TEXT -->
         <div class="happy-birthday-large reveal">
-            Happy 18th Birthday
-            <span>تولدت مبارک مونای عزیزم</span>
+            <span id="birthday-age">Happy 20th Birthday</span>
+            <span>تولدت مبارک سمانهٔ عزیزم</span>
         </div>
 
         <!-- Ending Section (Impala headlights as mentioned in the letter) -->
@@ -813,6 +876,7 @@
 
             const introSequence = document.getElementById('intro-sequence');
             const typewriterEl = document.getElementById('typewriter');
+            const openingHeartRain = document.getElementById('opening-heart-rain');
             const vaultContainer = document.getElementById('vault-door-container');
             const vaultWheel = document.getElementById('vault-wheel');
             const vaultGlow = document.getElementById('vault-glow');
@@ -860,10 +924,43 @@
                 });
             }
 
+            function playOpeningHeartRain() {
+                if (!openingHeartRain || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    return Promise.resolve();
+                }
+
+                openingHeartRain.replaceChildren();
+                const heartCount = window.innerWidth < 768 ? 22 : 38;
+
+                for (let i = 0; i < heartCount; i++) {
+                    const heart = document.createElement('span');
+                    heart.className = 'opening-heart';
+                    heart.textContent = '♥';
+                    heart.style.left = `${Math.random() * 100}%`;
+                    heart.style.setProperty('--heart-size', `${Math.round(19 + Math.random() * 38)}px`);
+                    heart.style.setProperty('--heart-duration', `${(2.15 + Math.random() * 0.75).toFixed(2)}s`);
+                    heart.style.setProperty('--heart-delay', `${(Math.random() * 0.45).toFixed(2)}s`);
+                    heart.style.setProperty('--heart-depth', `${Math.round((Math.random() - 0.5) * 360)}px`);
+                    heart.style.setProperty('--heart-drift', `${Math.round((Math.random() - 0.5) * 150)}px`);
+                    openingHeartRain.appendChild(heart);
+                }
+
+                openingHeartRain.classList.add('active');
+                return new Promise(resolve => {
+                    window.setTimeout(() => {
+                        openingHeartRain.classList.remove('active');
+                        window.setTimeout(() => {
+                            openingHeartRain.replaceChildren();
+                            resolve();
+                        }, 560);
+                    }, 3400);
+                });
+            }
+
             const lines = [
                 "آغازی برای زیباترین احساس...",
                 "در حال باز کردن خاطرات...",
-                "پرونده عشق مونا پیدا شد",
+                "پرونده عشق سمانه پیدا شد",
                 "با تمام وجود تقدیم به تو",
                 "در حال بارگذاری..."
             ];
@@ -887,7 +984,9 @@
                         introSequence.style.opacity = '0';
                         setTimeout(() => {
                             introSequence.style.visibility = 'hidden';
-                            vaultContainer.style.visibility = 'visible';
+                            playOpeningHeartRain().then(() => {
+                                vaultContainer.style.visibility = 'visible';
+                            });
                         }, 1500);
                     }, 1000);
                 }
@@ -913,48 +1012,82 @@
                 }, 2500);
             });
 
-            // Set to August 14 (۲۳ مرداد) 2026
-            const targetDateStr = "2026-08-14T00:00:00+03:30";
-            const targetTime = new Date(targetDateStr).getTime();
+            // Persian birth date: ۱۳۸۵/۱۰/۲
+            const persianCalendar = new Intl.DateTimeFormat('en-u-ca-persian-nu-latn', {
+                year: 'numeric', month: 'numeric', day: 'numeric'
+            });
+
+            function getPersianDateParts(date) {
+                const parts = persianCalendar.formatToParts(date);
+                const values = {};
+                parts.forEach(part => {
+                    if (part.type !== 'literal') values[part.type] = Number(part.value);
+                });
+                return { year: values.year, month: values.month, day: values.day };
+            }
+
+            const toPersianDigits = value => String(value).replace(/\\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+            const todayPersian = getPersianDateParts(new Date());
+            const age = todayPersian.year - 1385 -
+                ((todayPersian.month < 10 || (todayPersian.month === 10 && todayPersian.day < 2)) ? 1 : 0);
+
+            document.getElementById('person-age').textContent = `${toPersianDigits(age)} سالگی`;
+            document.getElementById('case-number').textContent = toPersianDigits(age);
+            document.getElementById('case-number-en').textContent = age;
+            document.getElementById('timeline-age').textContent = toPersianDigits(age);
+            document.getElementById('letter-age').textContent = `${toPersianDigits(age)} سالگی‌ت`;
+
+            const ageSuffix = age % 100 >= 11 && age % 100 <= 13 ? 'th' :
+                (age % 10 === 1 ? 'st' : age % 10 === 2 ? 'nd' : age % 10 === 3 ? 'rd' : 'th');
+            document.getElementById('birthday-age').textContent = `Happy ${age}${ageSuffix} Birthday`;
+
             const countdownWrapper = document.getElementById('countdown-wrapper');
             const elDays = document.getElementById('t-days');
             const elHours = document.getElementById('t-hours');
             const elMins = document.getElementById('t-minutes');
             const elSecs = document.getElementById('t-seconds');
+            let targetTime = null;
 
+            // Do not show a countdown on the birthday itself; otherwise find the next 2 Dey.
+            if (!(todayPersian.month === 10 && todayPersian.day === 2)) {
+                const candidate = new Date();
+                candidate.setHours(0, 0, 0, 0);
+                for (let i = 0; i <= 370; i++) {
+                    const candidatePersian = getPersianDateParts(candidate);
+                    if (candidatePersian.month === 10 && candidatePersian.day === 2) {
+                        targetTime = candidate.getTime();
+                        break;
+                    }
+                    candidate.setDate(candidate.getDate() + 1);
+                }
+            }
+
+            let countdownTimer = null;
             function updateCountdown() {
-                const now = Date.now();
-                const diff = targetTime - now;
-
+                if (targetTime === null) return;
+                const diff = targetTime - Date.now();
                 if (diff <= 0) {
-                    countdownWrapper.style.opacity = '0';
-                    countdownWrapper.style.transform = 'translateY(-20px)';
-                    countdownWrapper.style.height = countdownWrapper.scrollHeight + 'px';
-                    void countdownWrapper.offsetHeight;
-                    countdownWrapper.style.height = '0px';
-                    countdownWrapper.style.marginTop = '0px';
-                    countdownWrapper.style.marginBottom = '0px';
-                    setTimeout(() => countdownWrapper.remove(), 1500);
+                    countdownWrapper.remove();
+                    if (countdownTimer !== null) window.clearInterval(countdownTimer);
                     return;
                 }
 
                 const d = Math.floor(diff / (1000 * 60 * 60 * 24));
                 const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
                 const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                const s = Math.floor((diff % (1000 * 60)) / 1000);
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-                elDays.innerText = d.toString().padStart(2, '0');
-                elHours.innerText = h.toString().padStart(2, '0');
-                elMins.innerText = m.toString().padStart(2, '0');
-                elSecs.innerText = s.toString().padStart(2, '0');
-
-                requestAnimationFrame(updateCountdown);
+                elDays.innerText = toPersianDigits(String(d).padStart(2, '0'));
+                elHours.innerText = toPersianDigits(String(h).padStart(2, '0'));
+                elMins.innerText = toPersianDigits(String(m).padStart(2, '0'));
+                elSecs.innerText = toPersianDigits(String(seconds).padStart(2, '0'));
             }
-            
-            if (Date.now() < targetTime) {
-                requestAnimationFrame(updateCountdown);
-            } else {
+
+            if (targetTime === null) {
                 countdownWrapper.remove();
+            } else {
+                updateCountdown();
+                countdownTimer = window.setInterval(updateCountdown, 1000);
             }
 
             const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -20px 0px" };
