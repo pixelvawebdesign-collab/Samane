@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mona's Romantic Archive | Case File #18</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Vazirmatn:wght@300;400;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. CSS VARIABLES & BASE RESET (Romantic Theme)
+           ========================================================================== */
+        :root {
+            --bg-void: #1a0b12; /* Deep romantic dark wine */
+            --bg-midnight: #2d111d;
+            --bg-navy: #3b1625;
+            --accent-dark: #6e2c45;
+            --glow-blue: #ff758f; /* Soft rose glow */
+            --glow-cyan: #ffb3c6; /* Light pink glow */
+            --text-light: #fff0f3;
+            --text-muted: #ffb3c6;
+            --blood-red: #c9184a; /* Romantic deep pink/red */
+            --salt-white: #fff0f3;
+            --font-en: 'Cinzel', serif;
+            --font-fa: 'Vazirmatn', sans-serif;
+            --font-typewriter: 'Great Vibes', cursive; /* Romantic cursive */
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-void);
+        }
+
+        body {
+            font-family: var(--font-fa);
+            color: var(--text-light);
+            background: var(--bg-void);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            selection-background-color: var(--blood-red);
+            selection-color: var(--text-light);
+            cursor: crosshair;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-void); }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-dark);
+            border-radius: 3px;
+        }
+
+        /* ==========================================================================
+           2. GLOBAL EFFECTS & ROMANTIC THEME
+           ========================================================================== */
+        .film-grain {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23grain)"/></svg>');
+        }
+
+        #bgCanvas {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .fog-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(ellipse at center, transparent 0%, var(--bg-void) 100%);
+            z-index: 2; pointer-events: none;
+        }
+
+        /* Romantic background mandala */
+        .anti-possession-bg {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90vw; max-width: 700px;
+            height: 90vw; max-height: 700px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 20 C60 10, 80 20, 80 40 C80 60, 50 85, 50 85 C50 85, 20 60, 20 40 C20 20, 40 10, 50 20 Z" fill="none" stroke="%23ff758f" stroke-width="0.5" opacity="0.2"/><circle cx="50" cy="50" r="45" fill="none" stroke="%23ff758f" stroke-width="0.2" opacity="0.1"/></svg>') no-repeat center center;
+            background-size: contain;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* Floating Romantic Symbols */
+        .float-container {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; z-index: 1; overflow: hidden;
+        }
+        .float-sym {
+            position: absolute; bottom: -100px;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 117, 143, 0.6);
+            animation: floatUp linear infinite;
+            filter: grayscale(0%) brightness(150%);
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(-15deg); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-120vh) rotate(15deg); opacity: 0; }
+        }
+
+        #emf-cursor {
+            position: fixed;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(255, 117, 143, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9998;
+            mix-blend-mode: screen;
+            transition: width 0.3s, height 0.3s, background 0.3s;
+            will-change: transform;
+        }
+        
+        @media (max-width: 768px) {
+            #emf-cursor { display: none; }
+        }
+
+        /* ==========================================================================
+           3. INTRO SEQUENCE & VAULT DOOR
+           ========================================================================== */
+        #intro-sequence {
+            position: fixed; inset: 0;
+            background: var(--bg-void);
+            z-index: 5000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: opacity 2s ease, visibility 2s;
+            direction: rtl;
+        }
+
+        .typewriter-text {
+            font-family: var(--font-fa);
+            color: var(--glow-cyan);
+            font-size: clamp(1.2rem, 4vw, 2.5rem);
+            text-align: center;
+            text-shadow: 0 0 15px var(--glow-blue);
+            z-index: 10;
+            min-height: 100px;
+            padding: 0 20px;
+            font-weight: 300;
+            line-height: 2;
+        }
+
+        #vault-door-container {
+            position: fixed; inset: 0;
+            z-index: 4000;
+            display: flex;
+            visibility: hidden;
+            perspective: 1000px;
+            background: var(--bg-void);
+            overflow: hidden;
+        }
+
+        .vault-door {
+            width: 50%; height: 100%;
+            background: linear-gradient(135deg, #2d111d 0%, #1a0b12 100%);
+            border: 2px solid var(--accent-dark);
+            display: flex; align-items: center;
+            transition: transform 3s cubic-bezier(0.77, 0, 0.175, 1);
+            will-change: transform;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .vault-door.left { justify-content: flex-end; border-right: 3px solid #ff758f; transform-origin: left; }
+        .vault-door.right { justify-content: flex-start; border-left: 3px solid #ff758f; transform-origin: right; }
+
+        .vault-wheel {
+            width: clamp(100px, 20vw, 150px);
+            height: clamp(100px, 20vw, 150px);
+            border: 4px solid var(--glow-cyan);
+            border-radius: 50%;
+            position: absolute;
+            left: calc(50% - clamp(50px, 10vw, 75px));
+            top: calc(50% - clamp(50px, 10vw, 75px));
+            z-index: 4001;
+            transition: transform 2s ease, opacity 1s ease;
+            cursor: pointer;
+            box-shadow: 0 0 40px rgba(255, 117, 143, 0.5);
+            background: radial-gradient(circle, #6e2c45, #1a0b12);
+            display: flex; align-items: center; justify-content: center;
+            direction: ltr;
+        }
+        
+        .vault-wheel::before {
+            content: '❤';
+            font-family: var(--font-en); color: var(--text-light); font-weight: bold; text-shadow: 0 0 15px var(--glow-cyan);
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        @media (max-width: 768px) {
+            .vault-door-container.open .vault-door.left { transform: translateX(-100%); }
+            .vault-door-container.open .vault-door.right { transform: translateX(100%); }
+        }
+        @media (min-width: 769px) {
+            .vault-door-container.open .vault-door.left { transform: rotateY(-90deg); }
+            .vault-door-container.open .vault-door.right { transform: rotateY(90deg); }
+        }
+        
+        .vault-door-container.open .vault-wheel { transform: rotate(360deg) scale(0); opacity: 0; }
+
+        .vault-glow {
+            position: absolute; left: 50%; top: 0; bottom: 0; width: 4px;
+            background: var(--glow-cyan);
+            box-shadow: 0 0 60px 30px var(--glow-cyan);
+            transform: translateX(-50%);
+            opacity: 0; transition: opacity 1s;
+        }
+
+        /* ==========================================================================
+           4. MAIN CONTENT LAYOUT
+           ========================================================================== */
+        #main-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 20px 150px;
+            display: none;
+            opacity: 0;
+            transition: opacity 3s ease 1s;
+        }
+
+        .header-photo-container {
+            width: 100%; max-width: 400px; margin: 0 auto 50px auto;
+            position: relative; transform: rotate(-2deg); transition: transform 0.3s;
+        }
+        .header-photo-container:hover { transform: scale(1.02) rotate(0deg); }
+        .header-photo {
+            width: 100%; border: 10px solid #fff0f3; border-bottom-width: 35px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5); border-radius: 4px; display: block; background: #fff;
+            object-fit: cover;
+        }
+        .tape {
+            position: absolute; width: 80px; height: 25px; background: rgba(255, 179, 198, 0.6);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1); backdrop-filter: blur(2px); z-index: 2;
+        }
+        .tape-top-left { top: -10px; left: -20px; transform: rotate(-35deg); }
+        .tape-top-right { top: -10px; right: -20px; transform: rotate(35deg); }
+
+        .section-title {
+            font-family: var(--font-fa); font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 800;
+            color: var(--text-light); text-align: center; text-shadow: 0 0 20px rgba(255, 117, 143, 0.8);
+            margin-bottom: 10px; position: relative; display: inline-block; left: 50%; transform: translateX(-50%);
+        }
+        .section-title::before, .section-title::after {
+            content: '✨'; color: var(--glow-cyan); font-size: 0.6em; vertical-align: middle;
+            margin: 0 15px; text-shadow: 0 0 10px var(--glow-cyan); opacity: 0.9;
+        }
+        .section-subtitle {
+            font-family: var(--font-fa); color: var(--text-muted); text-align: center;
+            font-size: clamp(1rem, 2vw, 1.2rem); letter-spacing: 1px; margin-bottom: 60px; opacity: 0.9; font-weight: 300;
+        }
+
+        /* ==========================================================================
+           5. COUNTDOWN TIMER
+           ========================================================================== */
+        #birthday-event-section { display: flex; flex-direction: column; align-items: center; margin-bottom: 40px; }
+        .archive-date-label {
+            font-family: var(--font-fa); color: var(--text-light); text-align: center; font-size: 1.2rem;
+            border-top: 1px dashed var(--glow-cyan); border-bottom: 1px dashed var(--glow-cyan);
+            padding: 15px 50px; margin-bottom: 30px; background: rgba(255, 117, 143, 0.1);
+            backdrop-filter: blur(5px); border-radius: 8px;
+        }
+        .archive-date-label span { color: var(--glow-cyan); font-size: 1.6rem; display: block; margin-top: 5px; font-weight: bold; text-shadow: 0 0 10px var(--glow-cyan); }
+        
+        #countdown-wrapper { transition: all 1.5s; overflow: hidden; width: 100%; }
+        .timer-grid { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; direction: ltr; }
+        .time-box {
+            background: linear-gradient(145deg, rgba(110, 44, 69, 0.6), rgba(45, 17, 29, 0.8));
+            border: 1px solid rgba(255, 117, 143, 0.5); border-radius: 12px; padding: 15px;
+            min-width: 90px; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .time-value {
+            font-family: var(--font-en); font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 700;
+            color: var(--text-light); text-shadow: 0 0 15px var(--glow-cyan); line-height: 1; margin-bottom: 5px; display: block;
+        }
+        .time-label { font-family: var(--font-fa); font-size: 0.9rem; color: var(--text-muted); }
+
+        /* ==========================================================================
+           6. MONA EDITION & ROMANTIC CARD
+           ========================================================================== */
+        .edition-text {
+            text-align: center; font-family: var(--font-typewriter); color: var(--glow-cyan);
+            font-size: clamp(2rem, 6vw, 3.5rem); margin-top: 20px; margin-bottom: 40px;
+            text-shadow: 0 0 15px var(--glow-cyan); font-weight: normal; 
+        }
+
+        .case-file-card {
+            background: rgba(45, 17, 29, 0.7);
+            border: 1px solid var(--accent-dark);
+            border-radius: 16px;
+            padding: 40px 30px;
+            margin: 0 auto 80px auto;
+            max-width: 600px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+        }
+        .case-file-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 100%;
+            background: linear-gradient(135deg, rgba(255, 183, 198, 0.05) 0%, transparent 100%); pointer-events: none;
+        }
+        .confidential-ribbon {
+            position: absolute; top: 30px; left: -45px;
+            background: var(--glow-blue); color: #fff; padding: 6px 45px;
+            transform: rotate(-45deg); font-family: var(--font-en); font-size: 0.85rem;
+            letter-spacing: 2px; font-weight: bold; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+        .case-header {
+            text-align: center; margin-bottom: 35px;
+            border-bottom: 1px solid rgba(255, 117, 143, 0.3); padding-bottom: 20px;
+        }
+        .case-title-en {
+            font-family: var(--font-en); color: var(--glow-cyan); font-size: 1.6rem;
+            font-weight: bold; letter-spacing: 1px; margin-bottom: 5px; text-shadow: 0 0 10px rgba(255, 179, 198, 0.5);
+        }
+        .case-subtitle-en {
+            font-family: var(--font-en); color: var(--text-muted); font-size: 0.95rem; letter-spacing: 2px;
+        }
+        
+        .case-box {
+            background: rgba(26, 11, 18, 0.8); border-radius: 12px; padding: 18px 25px; margin-bottom: 20px;
+            border-right: 4px solid var(--glow-cyan); 
+            display: flex; flex-direction: column; align-items: flex-start;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .case-box-label { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; font-family: var(--font-fa); }
+        .case-box-value { color: #fff; font-size: 1.3rem; font-weight: 700; font-family: var(--font-fa); }
+        
+        .case-desc {
+            text-align: justify; color: var(--text-light); font-size: 1.05rem; line-height: 2;
+            margin-top: 30px; font-family: var(--font-fa); opacity: 0.9;
+        }
+
+        /* ==========================================================================
+           7. TIMELINE & JOURNAL (Romantic style)
+           ========================================================================== */
+        .timeline-container { position: relative; padding: 40px 0; margin-bottom: 100px; }
+        .timeline-container::before {
+            content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
+            background-image: linear-gradient(to bottom, transparent, var(--glow-cyan), transparent);
+            transform: translateX(-50%); opacity: 0.8; 
+        }
+        .timeline-item {
+            display: flex; justify-content: flex-end; align-items: center; width: 50%; padding-left: 40px; margin-bottom: 60px;
+            position: relative; opacity: 0; transform: translateY(50px); transition: all 1s ease;
+        }
+        .timeline-item:nth-child(even) { align-self: flex-end; justify-content: flex-start; margin-right: 50%; padding-left: 0; padding-right: 40px; }
+        .timeline-item.visible { opacity: 1; transform: translateY(0); }
+        .timeline-dot {
+            position: absolute; left: -10px; top: 50%; transform: translateY(-50%);
+            width: 20px; height: 20px; background: var(--glow-blue); border: 4px solid var(--bg-void);
+            border-radius: 50%; box-shadow: 0 0 15px var(--glow-cyan); z-index: 2;
+        }
+        .timeline-item:nth-child(even) .timeline-dot { left: auto; right: -10px; }
+        .journal-entry {
+            background: rgba(45, 17, 29, 0.6); border: 1px solid rgba(255, 117, 143, 0.4); padding: 30px; border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4); position: relative; overflow: hidden; width: 100%;
+            backdrop-filter: blur(8px);
+        }
+        .journal-entry::after {
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+            background: var(--glow-cyan); box-shadow: 2px 0 15px var(--glow-cyan);
+        }
+        .chapter-title { font-family: var(--font-fa); font-size: 1.4rem; font-weight: bold; color: var(--glow-cyan); margin-bottom: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; }
+        .journal-text { font-size: 1.1rem; line-height: 2.2; color: var(--text-light); text-align: justify; }
+
+        @media (max-width: 768px) {
+            .timeline-item, .timeline-item:nth-child(even) { width: 100%; margin-right: 0; padding-right: 30px; padding-left: 0; justify-content: flex-start; }
+            .timeline-container::before { right: 10px; left: auto; transform: none; }
+            .timeline-dot, .timeline-item:nth-child(even) .timeline-dot { right: 2px; left: auto; }
+            .journal-entry::after { left: auto; right: 0; }
+        }
+
+        /* ==========================================================================
+           8. GALLERY
+           ========================================================================== */
+        .gallery-section { margin-bottom: 120px; position: relative; min-height: 350px; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 30px; padding: 20px; }
+        .polaroid {
+            background: #fff0f3; padding: 15px 15px 35px 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative;
+            width: clamp(240px, 30vw, 300px); display: flex; flex-direction: column; will-change: transform, z-index;
+            border-radius: 4px;
+        }
+        .polaroid-img { width: 100%; aspect-ratio: 4/3; background-color: #f8d7da; object-fit: cover; border: 1px solid #ddd; border-radius: 2px; }
+        .polaroid-caption { font-family: var(--font-typewriter); color: #6e2c45; text-align: center; margin-top: 15px; font-size: 1.8rem; }
+        
+        .polaroid:nth-child(1) { transform: rotate(-5deg); }
+        .polaroid:nth-child(2) { transform: rotate(3deg); }
+        .polaroid:nth-child(3) { transform: rotate(-2deg); }
+        .polaroid:nth-child(4) { transform: rotate(4deg); }
+
+        .polaroid:hover { transform: scale(1.08) rotate(0deg) !important; z-index: 50; box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 30px var(--glow-cyan); }
+
+        /* ==========================================================================
+           9. 8 REASONS
+           ========================================================================== */
+        .evidence-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 100px; }
+        .evidence-file {
+            background: rgba(45, 17, 29, 0.6); border: 1px solid rgba(255, 117, 143, 0.3); border-radius: 12px; padding: 25px; position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); opacity: 0; transform: translateY(20px); transition: all 0.6s ease; overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+        .evidence-file.visible { opacity: 1; transform: translateY(0); }
+        .evidence-text { font-size: 1.15rem; line-height: 1.8; color: var(--text-light); padding-left: 15px; border-left: 3px solid var(--glow-cyan); }
+        .evidence-text::before { content: '❤️ '; font-size: 1rem; }
+
+        /* ==========================================================================
+           10. SECRET LETTER
+           ========================================================================== */
+        .secret-module {
+            background: linear-gradient(180deg, rgba(110, 44, 69, 0.3), var(--bg-void)); border: 1px dashed var(--glow-cyan);
+            padding: 60px 30px; text-align: center; border-radius: 16px; margin-bottom: 60px; position: relative; overflow: hidden;
+            box-shadow: inset 0 0 50px rgba(255, 117, 143, 0.1);
+        }
+        #decrypt-btn {
+            background: transparent; border: 2px solid var(--glow-cyan); color: var(--glow-cyan); padding: 15px 40px;
+            font-family: var(--font-fa); font-size: 1.2rem; cursor: pointer; border-radius: 30px; transition: all 0.3s; position: relative; z-index: 2; font-weight: bold;
+        }
+        #decrypt-btn:hover { background: var(--glow-cyan); color: var(--bg-void); box-shadow: 0 0 30px var(--glow-cyan); }
+        .decrypted-text {
+            font-size: 1.15rem; line-height: 2.2; color: var(--text-light); text-align: justify; margin-top: 30px; display: none;
+            max-width: 800px; margin-left: auto; margin-right: auto; text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); font-weight: 300;
+            direction: rtl;
+        }
+        .letter-paragraph {
+            margin-bottom: 1.5rem;
+        }
+        .letter-signature {
+            margin-top: 2rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--glow-cyan);
+            font-size: 1.25rem;
+        }
+
+        /* BIG HAPPY BIRTHDAY TEXT */
+        .happy-birthday-large {
+            text-align: center; margin: 100px 0 80px 0; font-family: var(--font-typewriter); font-size: clamp(3.5rem, 8vw, 6rem);
+            color: var(--glow-cyan); text-shadow: 0 0 30px var(--glow-cyan); line-height: 1.2;
+        }
+        .happy-birthday-large span {
+            display: block; font-family: var(--font-fa); font-size: clamp(1.4rem, 3vw, 2rem); color: #fff;
+            text-shadow: 0 0 15px rgba(255,255,255,0.8); margin-top: 20px; font-weight: bold; letter-spacing: normal;
+        }
+
+        /* ==========================================================================
+           11. EASTER EGGS & AUDIO
+           ========================================================================== */
+        .easter-egg {
+            position: absolute; opacity: 0.15; cursor: pointer; transition: opacity 0.3s, filter 0.3s, transform 0.3s;
+            width: clamp(40px, 8vw, 60px); height: clamp(40px, 8vw, 60px); z-index: 5; font-size: 2.5rem; text-align: center;
+        }
+        .easter-egg:hover { opacity: 1; filter: drop-shadow(0 0 15px var(--glow-cyan)); transform: scale(1.2); }
+        #egg-heart { top: 5%; right: 5%; }
+        #egg-infinity { top: 40%; left: 5%; }
+        #egg-ring { bottom: 15%; right: 8%; }
+
+        .toast-message {
+            position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background: rgba(255, 117, 143, 0.95);
+            border: 1px solid #ff4d4d; padding: 15px 30px; border-radius: 30px; font-family: var(--font-fa); color: #fff;
+            z-index: 9999; box-shadow: 0 0 20px rgba(255, 117, 143, 0.6); transition: bottom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center; font-weight: bold; font-size: 1.1rem;
+        }
+        .toast-message.show { bottom: 40px; }
+
+        .audio-controls {
+            position: fixed; bottom: 20px; right: 20px; z-index: 9900; display: flex; gap: 10px; align-items: center;
+            background: rgba(45, 17, 29, 0.8); padding: 10px 20px; border-radius: 30px; border: 1px solid rgba(255, 117, 143, 0.4); backdrop-filter: blur(5px);
+        }
+        .audio-btn { background: none; border: none; color: var(--text-light); cursor: pointer; font-size: 1.5rem; transition: transform 0.2s; }
+        .audio-btn:hover { transform: scale(1.1); }
+        #volSlider { width: 70px; accent-color: var(--glow-blue); }
+
+        /* ==========================================================================
+           12. ENDING (IMPALA LIGHTS)
+           ========================================================================== */
+        #ending-section {
+            min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            position: relative; background: linear-gradient(to bottom, transparent, #0f0509 80%);
+            margin: 0 -20px 0 -20px; padding: 40px 20px; text-align: center;
+        }
+        .impala-headlights {
+            position: absolute; bottom: 0; width: 100%; height: 350px; display: flex; justify-content: center; gap: clamp(80px, 20vw, 150px);
+            opacity: 0; transition: opacity 3s ease; pointer-events: none;
+        }
+        .impala-headlights.active { opacity: 1; }
+        .headlight {
+            width: clamp(100px, 25vw, 150px); height: 100%;
+            background: linear-gradient(to top, rgba(255, 230, 150, 0.6), transparent); filter: blur(25px); transform-origin: bottom;
+        }
+        .headlight.left { transform: perspective(500px) rotateX(60deg) rotateZ(15deg); }
+        .headlight.right { transform: perspective(500px) rotateX(60deg) rotateZ(-15deg); }
+        
+        .ending-text {
+            font-size: clamp(1.2rem, 3vw, 1.6rem); line-height: 2; color: #fff; text-shadow: 0 0 20px rgba(255, 117, 143, 0.8);
+            max-width: 800px; opacity: 0; transform: translateY(30px); transition: all 2s ease 1s; font-style: italic; font-weight: 300;
+        }
+        .ending-text.active { opacity: 1; transform: translateY(0); }
+        
+        .footer-quote {
+            text-align: center; font-family: var(--font-en); color: #ffb3c6; font-size: 0.9rem;
+            margin: 0 0 40px 0; letter-spacing: 3px; text-transform: uppercase; opacity: 0.7;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Global Effects -->
+    <div class="film-grain"></div>
+    <div class="fog-overlay"></div>
+    <div class="anti-possession-bg"></div>
+    
+    <!-- Floating Romantic Symbols -->
+    <div class="float-container">
+        <span class="float-sym" style="left: 10%; animation-duration: 25s; font-size: 3rem;">❤️</span>
+        <span class="float-sym" style="left: 30%; animation-duration: 35s; font-size: 4rem;">✨</span>
+        <span class="float-sym" style="left: 55%; animation-duration: 28s; font-size: 5rem; animation-delay: -5s;">🌸</span>
+        <span class="float-sym" style="left: 75%; animation-duration: 22s; font-size: 3.5rem; animation-delay: -12s;">🦋</span>
+        <span class="float-sym" style="left: 90%; animation-duration: 30s; font-size: 2.5rem; animation-delay: -2s;">🕊️</span>
+        <span class="float-sym" style="left: 20%; animation-duration: 40s; font-size: 3rem; animation-delay: -18s;">💍</span>
+        <span class="float-sym" style="left: 65%; animation-duration: 26s; font-size: 2.8rem; animation-delay: -8s;">❤️</span>
+    </div>
+
+    <canvas id="bgCanvas"></canvas>
+    <div id="emf-cursor"></div>
+
+    <!-- Audio Player -->
+    <audio id="bgMusic" loop>
+        <source src="Passacaglia.mp3" type="audio/mpeg">
+    </audio>
+    <div class="audio-controls">
+        <button class="audio-btn" id="muteBtn">🔈</button>
+        <input type="range" id="volSlider" min="0" max="1" step="0.1" value="0.5">
+    </div>
+
+    <!-- Intro Sequence -->
+    <div id="intro-sequence">
+        <div class="typewriter-text" id="typewriter"></div>
+    </div>
+
+    <!-- Vault Door (Romantic Envelope/Gateway) -->
+    <div id="vault-door-container">
+        <div class="vault-door left"></div>
+        <div class="vault-wheel" id="vault-wheel"></div>
+        <div class="vault-glow" id="vault-glow"></div>
+        <div class="vault-door right"></div>
+    </div>
+
+    <!-- Main Cinematic Content -->
+    <main id="main-content">
+        
+        <!-- Header Photo Placeholder -->
+        <div class="header-photo-container reveal">
+            <img src="IMG_20260812_105919_998.jpg" alt="Mona Image Header" class="header-photo">
+            <div class="tape tape-top-left"></div>
+            <div class="tape tape-top-right"></div>
+        </div>
+
+        <h1 class="section-title">دفترچه خاطرات یک عاشق</h1>
+        <div class="section-subtitle">پرونده عشق - مونا</div>
+
+        <!-- Birthday Event / Countdown -->
+        <section id="birthday-event-section">
+            <div class="archive-date-label">
+                تاریخ تولد عشق من
+                <span>۲۳ مرداد</span>
+            </div>
+            
+            <div id="countdown-wrapper">
+                <div class="timer-grid" id="countdown-timer">
+                    <div class="time-box">
+                        <span class="time-value" id="t-days">00</span>
+                        <span class="time-label">روز</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-value" id="t-hours">00</span>
+                        <span class="time-label">ساعت</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-value" id="t-minutes">00</span>
+                        <span class="time-label">دقیقه</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="time-value" id="t-seconds">00</span>
+                        <span class="time-label">ثانیه</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MONA EDITION TEXT -->
+        <div class="edition-text reveal">
+            Mona Love Edition
+        </div>
+
+        <!-- ROMANTIC CASE FILE CARD -->
+        <section class="case-file-card reveal">
+            <div class="confidential-ribbon">BELOVED</div>
+            
+            <div class="case-header">
+                <div class="case-title-en">CASE FILE #18 - MONA</div>
+                <div class="case-subtitle-en">STATUS: FOREVER IN MY HEART</div>
+            </div>
+
+            <div class="case-box">
+                <div class="case-box-label">نام فرشته </div>
+                <div class="case-box-value">مونا</div>
+            </div>
+
+            <div class="case-box">
+                <div class="case-box-label">سن </div>
+                <div class="case-box-value">۱۸ سالگی</div>
+            </div>
+
+            <div class="case-box">
+                <div class="case-box-label">ماموریت اصلی </div>
+                <div class="case-box-value" style="font-size: 1.15rem;">درخشیدن و ساختن زیباترین خاطرات عاشقانه</div>
+            </div>
+
+            <div class="case-desc">
+                کد پرونده: ۱۸. این پرونده حاوی دلایلی است که ثابت می‌کند وجود تو در این دنیا چقدر ارزشمند، امن و دوست‌داشتنی است و قلب من چقدر برای تو می‌تپد.
+            </div>
+        </section>
+
+        <!-- Easter Eggs -->
+        <div class="easter-egg" id="egg-heart">❤️</div>
+        <div class="easter-egg" id="egg-infinity">♾️</div>
+        <div class="easter-egg" id="egg-ring">💍</div>
+
+        <!-- Timeline / Journal -->
+        <section class="timeline-container">
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="journal-entry">
+                    <div class="chapter-title">فصل اول: سرآغاز</div>
+                    <div class="journal-text">
+                        ورود تو به این دنیا، شروع یکی از قشنگ‌ترین فصل‌های زندگی من بود. از همون روز اول، با خودت شلوغی، هیجان و یه عالمه نور آوردی...
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="journal-entry">
+                    <div class="chapter-title">فصل دوم: خاطرات و زخم‌ها</div>
+                    <div class="journal-text">
+                        لحظه‌هایی که باهم خندیدیم، حرف زدیم، و روزهای سخت رو با کنار هم بودن آسون‌تر کردیم... تو منو خوشحال می‌کنی، می‌خندونی، عصبیم می‌کنی، شجاع‌ترم می‌کنی و هربار دوباره به زندگی وصلم می‌کنی 🫂❤️‍🩹
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="journal-entry">
+                    <div class="chapter-title">فصل سوم: روشنایی</div>
+                    <div class="journal-text">
+                        ازاتو کد هایی که با عشق تلاش می کنی می کشی ، تا ذوقی که برای کارای من داری... شاید خودت ندونی، ولی خیلی از قشنگی‌های زندگی من از کنار تو بودن شروع شده. از اینکه همیشه برای چیزایی که دوست دارم ذوق می‌کنی، تا اینکه با بودنت خیلی از لحظه‌های زندگی قشنگ‌تر می‌شن، همه‌شون برای من باارزشن.  تو اون بچه‌ای هستی که هیچ‌وقت به دنیا ندیده ام ، ولی انگار همیشه یه گوشه از قلبم و جونم مال تو بوده. 💙✨️
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="journal-entry">
+                    <div class="chapter-title">فصل چهارم: شکوفایی</div>
+                    <div class="journal-text">
+                        وارد ۱۸ سالگی شدی... یه فصل جدید از زندگی که پر از رویاهای بزرگ‌تر، تجربه‌های تازه و موفقیت‌هاییه که منتظرن بهشون برسی.
+                        توی این مسیر همیشه دنبال چیزایی برو که دوستشون داری. خوشحالم که می‌بینم بزرگ‌تر شدی و قدم به قدم داری دنیاتو می‌سازی. 🐣
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <h2 class="section-title">تخته خاطرات</h2>
+        <div class="section-subtitle">لحظات ثبت شده ما</div>
+        <section class="gallery-section reveal">
+            <div class="polaroid">
+                <img src="IMG_20260812_105919_998.jpg" class="polaroid-img" alt="Memory 1">
+                <div class="polaroid-caption">Love // 01</div>
+            </div>
+            <div class="polaroid">
+                <img src="IMG_20260812_105922_889.jpg" class="polaroid-img" alt="Memory 2">
+                <div class="polaroid-caption">Love // 02</div>
+            </div>
+            <div class="polaroid">
+                <img src="IMG_20260812_105922_445.jpg" class="polaroid-img" alt="Memory 3">
+                <div class="polaroid-caption">Love // 03</div>
+            </div>
+            <div class="polaroid">
+                <img src="IMG_20260812_105922_425.jpg" class="polaroid-img" alt="Memory 4">
+                <div class="polaroid-caption">Love // 04</div>
+            </div>
+        </section>
+
+        <!-- Reasons Evidence Files -->
+        <h2 class="section-title">۸ دلیل برای اینکه...</h2>
+        <div class="section-subtitle">چرا با تمام وجود عاشقتم</div>
+        <section class="evidence-grid">
+            <div class="evidence-file reveal">
+                <div class="evidence-text">چون نفس منی</div>
+            </div>
+            <div class="evidence-file reveal">
+                <div class="evidence-text">چون وجود منی</div>
+            </div>
+            <div class="evidence-file reveal">
+                <div class="evidence-text">چون زندگیمی</div>
+            </div>
+            <div class="evidence-file reveal">
+                <div class="evidence-text">چون تیکه قلبمی</div>
+            </div>
+            <div class="evidence-file reveal">
+                <div class="evidence-text">چون فراتر از آنکه فکر کنی دوست دارم</div>
+            </div>
+            <div class="evidence-file reveal">
+                <div class="evidence-text">چون بهترین و کامل ترین ها می‌بینمت</div>
+            </div>
+            <div class="evidence-file reveal">
+                <div class="evidence-text">چون تیکه تیکه ها وجودم مال تو شده</div>
+            </div>
+            <div class="evidence-file reveal">
+                <div class="evidence-text">چون جزو بهترین ها هستی</div>
+            </div>
+        </section>
+
+        <!-- Secret Letter -->
+        <section class="secret-module reveal">
+            <button id="decrypt-btn">باز کردن نامه عشق 💌</button>
+            <div class="decrypted-text" id="decrypted-text">
+                <div class="letter-paragraph"><strong>جوجه طلایی من،</strong></div>
+                
+                <div class="letter-paragraph">نمی‌دونم عشق دقیقاً یعنی چی و اصلاً میشه برای همچین حسی یه تعریف درست پیدا کرد یا نه. ولی اگه یه روز ازم بپرسن عشق برای تو چه شکلیه، احتمالاً اسم تو اولین چیزیه که به ذهنم میاد.</div>
+                
+                <div class="letter-paragraph">تو برای من فقط یه آدم دوست‌داشتنی نیستی. یه بخشی از آرامشی هستی که همیشه دنبالش می‌گردم؛ همون آدمی که حتی فکر کردن به بودنش می‌تونه یه روز سخت رو قابل تحمل‌تر کنه. کسی که می‌دونم هرچقدر دنیا شلوغ و خسته‌کننده بشه، هنوز می‌تونم بهش برگردم و خودِ خودم باشم.</div>
+                
+                <div class="letter-paragraph">شاید همیشه بلد نباشم درست نشونت بدم، شاید بعضی وقت‌ها نتونم اون‌طور که باید بگم چقدر برام مهمی، ولی دیدن بزرگ شدنت، دیدن اینکه کم‌کم داری خودت رو پیدا می‌کنی و برای زندگی‌ای که می‌خوای قدم برمی‌داری، یکی از قشنگ‌ترین چیزهاییه که می‌تونم ببینم.</div>
+                
+                <div class="letter-paragraph">من واقعاً بهت افتخار می‌کنم. به آدمی که هستی، به قلبت، به چیزهایی که پشت سر گذاشتی و به تمام چیزهایی که هنوز قراره تجربه کنی.</div>
+                
+                <div class="letter-paragraph">مرسی که وارد زندگی من شدی.<br>
+                مرسی که خودتی، بدون اینکه لازم باشه شبیه کسی دیگه باشی.<br>
+                مرسی برای تمام لحظه‌هایی که با بودنت، زندگی من رو کمی قشنگ‌تر کردی.</div>
+                
+                <div class="letter-paragraph">و اگه یه روز همه‌چیز تغییر کنه، اگه بزرگ‌تر بشیم، اگه فاصله‌ها بیشتر بشن و زندگی هرکدوممون رو به یه سمت ببره، یه چیز برای من عوض نمی‌شه:</div>
+                
+                <div class="letter-paragraph">من همیشه دلم می‌خواد خوشحال باشی.<br>
+                همیشه دلم می‌خواد به خودت افتخار کنی.<br>
+                و هرچقدر هم بزرگ بشی، یه گوشه از قلب من همیشه برای تو همون جای امنی می‌مونه که می‌تونی بهش برگردی.</div>
+                
+                <div class="letter-paragraph">تولدت مبارک، نفس من. 🫀<br>
+                امیدوارم هجده سالگی‌ت شروع تمام چیزهای قشنگی باشه که لیاقتشون رو داری.</div>
+                
+                <div class="letter-signature">دوستت دارم، بیشتر از چیزی که بلد باشم با کلمه‌ها توضیحش بدم.</div>
+            </div>
+        </section>
+
+        <!-- LARGE HAPPY BIRTHDAY TEXT -->
+        <div class="happy-birthday-large reveal">
+            Happy 18th Birthday
+            <span>تولدت مبارک مونای عزیزم</span>
+        </div>
+
+        <!-- Ending Section (Impala headlights as mentioned in the letter) -->
+        <section id="ending-section" class="reveal">
+            <div class="impala-headlights" id="headlights">
+                <div class="headlight left"></div>
+                <div class="headlight right"></div>
+            </div>
+            <div class="ending-text" id="end-quote">
+                «بعضی از آدما فقط شخصیتی توی داستان ما نیستن...<br>اونا می‌شن دلیل اصلی اینکه ما به نوشتن این داستان عاشقانه ادامه میدیم.»
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Footer quote at the very bottom -->
+    <div class="footer-quote reveal">
+        Loving you. Forever. My only business.
+    </div>
+
+    <!-- Toast for Easter Eggs -->
+    <div id="toast" class="toast-message"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const introSequence = document.getElementById('intro-sequence');
+            const typewriterEl = document.getElementById('typewriter');
+            const vaultContainer = document.getElementById('vault-door-container');
+            const vaultWheel = document.getElementById('vault-wheel');
+            const vaultGlow = document.getElementById('vault-glow');
+            const mainContent = document.getElementById('main-content');
+            const emfCursor = document.getElementById('emf-cursor');
+            const bgMusic = document.getElementById('bgMusic');
+
+            const muteBtn = document.getElementById('muteBtn');
+            const volSlider = document.getElementById('volSlider');
+            
+            bgMusic.volume = 0.5;
+
+            muteBtn.addEventListener('click', () => {
+                if (bgMusic.paused) {
+                    bgMusic.play().catch(e => console.log("Audio play blocked"));
+                    muteBtn.textContent = '🔊';
+                } else {
+                    bgMusic.pause();
+                    muteBtn.textContent = '🔈';
+                }
+            });
+
+            volSlider.addEventListener('input', (e) => {
+                bgMusic.volume = e.target.value;
+                if(bgMusic.volume > 0 && bgMusic.paused) {
+                    bgMusic.play();
+                    muteBtn.textContent = '🔊';
+                }
+            });
+
+            if(window.innerWidth > 768) {
+                document.addEventListener('mousemove', (e) => {
+                    emfCursor.style.transform = `translate(calc(${e.clientX}px - 50%), calc(${e.clientY}px - 50%))`;
+                });
+                
+                document.querySelectorAll('a, button, .polaroid, .vault-wheel, .easter-egg').forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        emfCursor.style.background = 'radial-gradient(circle, rgba(255, 117, 143, 0.4) 0%, transparent 70%)';
+                        emfCursor.style.transform += ' scale(1.5)';
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        emfCursor.style.background = 'radial-gradient(circle, rgba(255, 117, 143, 0.15) 0%, transparent 70%)';
+                        emfCursor.style.transform = emfCursor.style.transform.replace(' scale(1.5)', '');
+                    });
+                });
+            }
+
+            const lines = [
+                "آغازی برای زیباترین احساس...",
+                "در حال باز کردن خاطرات...",
+                "پرونده عشق مونا پیدا شد",
+                "با تمام وجود تقدیم به تو",
+                "در حال بارگذاری..."
+            ];
+            let lineIdx = 0;
+            let charIdx = 0;
+
+            function typeWriter() {
+                if (lineIdx < lines.length) {
+                    if (charIdx < lines[lineIdx].length) {
+                        typewriterEl.innerHTML += lines[lineIdx].charAt(charIdx);
+                        charIdx++;
+                        setTimeout(typeWriter, 50 + Math.random() * 50);
+                    } else {
+                        typewriterEl.innerHTML += "<br>";
+                        lineIdx++;
+                        charIdx = 0;
+                        setTimeout(typeWriter, 800);
+                    }
+                } else {
+                    setTimeout(() => {
+                        introSequence.style.opacity = '0';
+                        setTimeout(() => {
+                            introSequence.style.visibility = 'hidden';
+                            vaultContainer.style.visibility = 'visible';
+                        }, 1500);
+                    }, 1000);
+                }
+            }
+            
+            setTimeout(typeWriter, 800);
+
+            vaultWheel.addEventListener('click', () => {
+                bgMusic.play().catch(e=>console.log("Audio block"));
+                muteBtn.textContent = '🔊';
+
+                vaultGlow.style.opacity = '1';
+                vaultContainer.classList.add('open');
+                
+                particleSystem.triggerBurst();
+
+                setTimeout(() => {
+                    vaultContainer.style.display = 'none';
+                    mainContent.style.display = 'block';
+                    void mainContent.offsetWidth;
+                    mainContent.style.opacity = '1';
+                    window.scrollTo(0, 0);
+                }, 2500);
+            });
+
+            // Set to August 14 (۲۳ مرداد) 2026
+            const targetDateStr = "2026-08-14T00:00:00+03:30";
+            const targetTime = new Date(targetDateStr).getTime();
+            const countdownWrapper = document.getElementById('countdown-wrapper');
+            const elDays = document.getElementById('t-days');
+            const elHours = document.getElementById('t-hours');
+            const elMins = document.getElementById('t-minutes');
+            const elSecs = document.getElementById('t-seconds');
+
+            function updateCountdown() {
+                const now = Date.now();
+                const diff = targetTime - now;
+
+                if (diff <= 0) {
+                    countdownWrapper.style.opacity = '0';
+                    countdownWrapper.style.transform = 'translateY(-20px)';
+                    countdownWrapper.style.height = countdownWrapper.scrollHeight + 'px';
+                    void countdownWrapper.offsetHeight;
+                    countdownWrapper.style.height = '0px';
+                    countdownWrapper.style.marginTop = '0px';
+                    countdownWrapper.style.marginBottom = '0px';
+                    setTimeout(() => countdownWrapper.remove(), 1500);
+                    return;
+                }
+
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+                elDays.innerText = d.toString().padStart(2, '0');
+                elHours.innerText = h.toString().padStart(2, '0');
+                elMins.innerText = m.toString().padStart(2, '0');
+                elSecs.innerText = s.toString().padStart(2, '0');
+
+                requestAnimationFrame(updateCountdown);
+            }
+            
+            if (Date.now() < targetTime) {
+                requestAnimationFrame(updateCountdown);
+            } else {
+                countdownWrapper.remove();
+            }
+
+            const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -20px 0px" };
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        if(entry.target.id === 'ending-section') {
+                            particleSystem.setRainMode(true);
+                            document.getElementById('headlights').classList.add('active');
+                            document.getElementById('end-quote').classList.add('active');
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            const decryptBtn = document.getElementById('decrypt-btn');
+            const decryptedText = document.getElementById('decrypted-text');
+            
+            decryptBtn.addEventListener('click', () => {
+                let text = "در حال باز کردن نامه...";
+                decryptBtn.innerText = text;
+                let iterations = 0;
+                
+                const interval = setInterval(() => {
+                    decryptBtn.innerText = text.split('').map((char, index) => {
+                        if(index < iterations) return char;
+                        const chars = "♡ღ♥✿❀❁❃❈❉";
+                        return chars.charAt(Math.floor(Math.random() * chars.length));
+                    }).join('');
+                    
+                    iterations += 1 / 2;
+                    
+                    if (iterations >= text.length) {
+                        clearInterval(interval);
+                        decryptBtn.style.display = 'none';
+                        decryptedText.style.display = 'block';
+                        particleSystem.triggerBurst();
+                    }
+                }, 30);
+            });
+
+            const toast = document.getElementById('toast');
+            let toastTimeout;
+
+            function showToast(message) {
+                toast.innerText = message;
+                toast.classList.add('show');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 4000);
+            }
+
+            document.getElementById('egg-heart').addEventListener('click', () => {
+                showToast("قلب من همیشه برای تو می‌تپد ❤️");
+            });
+            document.getElementById('egg-infinity').addEventListener('click', () => {
+                showToast("تا بی‌نهایت دوستت دارم ♾️");
+            });
+            document.getElementById('egg-ring').addEventListener('click', () => {
+                showToast("تعهدی برای همیشه 💍");
+            });
+
+            const canvas = document.getElementById('bgCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            class ParticleSystem {
+                constructor() {
+                    this.particles = [];
+                    this.mode = 'ash'; 
+                    this.init(window.innerWidth < 768 ? 40 : 100);
+                }
+
+                init(count) {
+                    this.particles = [];
+                    for(let i=0; i<count; i++) {
+                        this.particles.push(this.createParticle());
+                    }
+                }
+
+                createParticle(x, y, isBurst = false) {
+                    return {
+                        x: x || Math.random() * width,
+                        y: y || Math.random() * height,
+                        size: isBurst ? Math.random() * 4 + 2 : Math.random() * 2 + 1,
+                        speedX: (Math.random() - 0.5) * 1,
+                        speedY: isBurst ? (Math.random() - 1) * 3 : (Math.random() - 0.5) * 1,
+                        opacity: Math.random() * 0.6 + 0.2,
+                        burst: isBurst
+                    };
+                }
+
+                setRainMode(active) {
+                    if(active && this.mode !== 'rain') {
+                        this.mode = 'rain';
+                        this.init(window.innerWidth < 768 ? 60 : 120);
+                    }
+                }
+
+                triggerBurst() {
+                    let burstCount = window.innerWidth < 768 ? 40 : 80;
+                    for(let i=0; i<burstCount; i++) {
+                        this.particles.push(this.createParticle(width/2, height, true));
+                    }
+                }
+
+                update() {
+                    ctx.clearRect(0, 0, width, height);
+                    
+                    for(let i=0; i<this.particles.length; i++) {
+                        let p = this.particles[i];
+                        
+                        if (this.mode === 'rain' && !p.burst) {
+                            p.speedY = 5 + Math.random() * 5;
+                            p.speedX = 0.5; 
+                            p.size = Math.random() * 2 + 1;
+                            
+                            ctx.fillStyle = `rgba(255, 183, 198, ${p.opacity * 0.8})`;
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                            ctx.fill();
+                        } else {
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                            if(p.burst) {
+                                ctx.fillStyle = `rgba(255, 117, 143, ${p.opacity})`;
+                                ctx.shadowBlur = 15;
+                                ctx.shadowColor = '#ff758f';
+                            } else {
+                                ctx.fillStyle = `rgba(255, 240, 243, ${p.opacity * 0.7})`;
+                                ctx.shadowBlur = 5;
+                                ctx.shadowColor = '#fff';
+                            }
+                            ctx.fill();
+                        }
+
+                        p.x += p.speedX;
+                        p.y += p.speedY;
+
+                        if (p.y > height || p.x > width || p.y < -50 || p.x < -50) {
+                            if(p.burst) {
+                                this.particles.splice(i, 1);
+                                i--;
+                            } else {
+                                p.y = this.mode === 'rain' ? -20 : Math.random() * height;
+                                p.x = this.mode === 'rain' ? Math.random() * width - 200 : Math.random() * width;
+                            }
+                        }
+                    }
+                    requestAnimationFrame(() => this.update());
+                }
+            }
+
+            const particleSystem = new ParticleSystem();
+            particleSystem.update();
+        });
+    </script>
+</body>
+</html>
