@@ -1,4 +1,11 @@
 <!DOCTYPE html>
+<!--
+  Romantic image credits: Unsplash
+  https://unsplash.com/photos/couple-holding-hands-at-sunset-by-the-water-_kaDjYtlJDY
+  https://unsplash.com/photos/couple-holding-hands-on-a-beach-at-sunset-WzAnO6U-KcU
+  Images are served from images.unsplash.com; see Unsplash License: https://unsplash.com/license
+-->
+
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -641,7 +648,7 @@
         
         <!-- Header Photo Placeholder -->
         <div class="header-photo-container reveal">
-            <img src="IMG_20260812_105919_998.jpg" alt="عکس سمانه" class="header-photo">
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&amp;fit=crop&amp;w=1800&amp;q=88" alt="لحظه‌ای عاشقانه در آغوش هم" class="header-photo" loading="eager" fetchpriority="high" decoding="async">
             <div class="tape tape-top-left"></div>
             <div class="tape tape-top-right"></div>
         </div>
@@ -766,19 +773,19 @@
         <div class="section-subtitle">لحظات ثبت شده ما</div>
         <section class="gallery-section reveal">
             <div class="polaroid">
-                <img src="IMG_20260812_105919_998.jpg" class="polaroid-img" alt="Memory 1">
+                <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" class="polaroid-img" alt="قدم زدن دو نفر کنار هم" loading="lazy" decoding="async">
                 <div class="polaroid-caption">Love // 01</div>
             </div>
             <div class="polaroid">
-                <img src="IMG_20260812_105922_889.jpg" class="polaroid-img" alt="Memory 2">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" class="polaroid-img" alt="جشنی عاشقانه و خاطره‌انگیز" loading="lazy" decoding="async">
                 <div class="polaroid-caption">Love // 02</div>
             </div>
             <div class="polaroid">
-                <img src="IMG_20260812_105922_445.jpg" class="polaroid-img" alt="Memory 3">
+                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" class="polaroid-img" alt="لحظه‌ای رمانتیک در نور گرم" loading="lazy" decoding="async">
                 <div class="polaroid-caption">Love // 03</div>
             </div>
             <div class="polaroid">
-                <img src="IMG_20260812_105922_425.jpg" class="polaroid-img" alt="Memory 4">
+                <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" class="polaroid-img" alt="خاطره‌ای دونفره در فضای باز" loading="lazy" decoding="async">
                 <div class="polaroid-caption">Love // 04</div>
             </div>
         </section>
@@ -984,9 +991,7 @@
                         introSequence.style.opacity = '0';
                         setTimeout(() => {
                             introSequence.style.visibility = 'hidden';
-                            playOpeningHeartRain().then(() => {
-                                vaultContainer.style.visibility = 'visible';
-                            });
+                            vaultContainer.style.visibility = 'visible';
                         }, 1500);
                     }, 1000);
                 }
@@ -1009,6 +1014,12 @@
                     void mainContent.offsetWidth;
                     mainContent.style.opacity = '1';
                     window.scrollTo(0, 0);
+
+                    // Let the complete page and its opening text appear first.
+                    // The 3D heart shower begins only after the main site is visible.
+                    window.setTimeout(() => {
+                        playOpeningHeartRain();
+                    }, 6500);
                 }, 2500);
             });
 
