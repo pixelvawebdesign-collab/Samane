@@ -1,0 +1,67 @@
+name: Build RAD GOSTAR brand assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "brand-assets/rad-gostar/**"
+      - ".github/workflows/build-rad-gostar-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rad-gostar-brand-assets
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ !contains(github.event.head_commit.message, '[assets-generated]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install vector and raster tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y inkscape fonts-noto-core fonts-noto-extra
+          python -m pip install --upgrade pip
+          python -m pip install cairosvg pillow pymupdf
+
+      - name: Decode source builder and generate all formats
+        env:
+          RG_OUT_DIR: ${{ github.workspace }}/brand-assets/rad-gostar/generated
+          RG_ZIP_PATH: ${{ github.workspace }}/brand-assets/rad-gostar/RAD_GOSTAR_Complete_Brand_Assets.zip
+        run: |
+          mkdir -p brand-assets/rad-gostar/generated
+          base64 --decode brand-assets/rad-gostar/tools/build_assets.py.gz.b64 | gzip -dc > /tmp/build_rad_gostar_assets.py
+          python /tmp/build_rad_gostar_assets.py
+
+      - name: Validate required deliverables
+        run: |
+          test -s brand-assets/rad-gostar/generated/print/rad-gostar-brand-guidelines.pdf
+          test -s brand-assets/rad-gostar/generated/print/rad-gostar-logo-system-sheet.pdf
+          test -s brand-assets/rad-gostar/generated/logos/svg/rad-gostar-primary-horizontal.svg
+          test -s brand-assets/rad-gostar/generated/logos/pdf/rad-gostar-primary-horizontal.pdf
+          test -s brand-assets/rad-gostar/generated/raster/png/rad-gostar-primary-horizontal-4096.png
+          test -s brand-assets/rad-gostar/RAD_GOSTAR_Complete_Brand_Assets.zip
+          unzip -t brand-assets/rad-gostar/RAD_GOSTAR_Complete_Brand_Assets.zip
+
+      - name: Commit generated brand deliverables
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add brand-assets/rad-gostar/generated brand-assets/rad-gostar/RAD_GOSTAR_Complete_Brand_Assets.zip
+          if git diff --cached --quiet; then
+            echo "No generated asset changes."
+          else
+            git commit -m "chore(brand): publish RAD GOSTAR asset package [assets-generated]"
+            git push
+          fi
