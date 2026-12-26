@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="790" viewBox="0 0 900 790"><style>
+@font-face { font-family: RGInter; src: local('Inter'); font-weight: 400; }
+@font-face { font-family: RGInter; src: local('Inter'); font-weight: 700; }
+@font-face { font-family: RGArabic; src: local('Noto Sans Arabic'); font-weight: 400; }
+@font-face { font-family: RGArabic; src: local('Noto Sans Arabic'); font-weight: 700; }
+.fa { font-family: RGArabic, 'Noto Sans Arabic', Tahoma, sans-serif; font-weight: 700; }
+.en { font-family: RGInter, Inter, 'DejaVu Sans', sans-serif; font-weight: 700; }
+.micro { font-family: RGInter, Inter, 'DejaVu Sans', sans-serif; font-weight: 500; }
+</style>
+<g transform="translate(175 30) scale(.88)"><g id="road-gostar-mark">
+      <path d="M94 266 L300 111 L506 266" fill="none" stroke="#182B3A" stroke-width="24" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M94 266 V414 M506 266 V414" fill="none" stroke="#182B3A" stroke-width="24" stroke-linecap="square"/>
+      <path d="M94 266 L300 111" fill="none" stroke="#B68A45" stroke-width="10" stroke-linecap="square"/>
+    
+      <path d="M145 326 V244 L190 211 V326 Z" fill="#344B5C"/>
+      <path d="M207 326 V190 L258 152 V326 Z" fill="#B68A45"/>
+      <path d="M277 326 V216 L323 181 V326 Z" fill="#182B3A"/>
+      <path d="M342 326 V246 L385 214 V326 Z" fill="#344B5C"/>
+      <path d="M402 326 V274 L439 247 V326 Z" fill="#182B3A"/>
+    
+      <path d="M330 389 C365 408 407 450 520 529 L450 554 C384 504 337 459 296 419 Z" fill="#344B5C" stroke="#B68A45" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M341 409 C380 439 426 484 480 525" fill="none" stroke="#F4F2EC" stroke-width="7" stroke-linecap="round" stroke-dasharray="17 18"/>
+    <text x="292" y="420" text-anchor="middle" class="en" font-size="150" letter-spacing="-10" fill="#182B3A">RG</text></g></g>
+<text class="fa" x="450" y="635" text-anchor="middle" font-size="86" fill="#182B3A" direction="rtl" unicode-bidi="bidi-override">راد گستر</text>
+<path d="M190 704 H300 M600 704 H710" stroke="#B68A45" stroke-width="4"/>
+<text class="en" x="450" y="720" text-anchor="middle" font-size="34" letter-spacing="11" fill="#182B3A">ROAD GOSTAR</text></svg>

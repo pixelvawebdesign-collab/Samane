@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1130" viewBox="0 0 1600 1130"><style>
+@font-face { font-family: RGInter; src: local('Inter'); font-weight: 400; }
+@font-face { font-family: RGInter; src: local('Inter'); font-weight: 700; }
+@font-face { font-family: RGArabic; src: local('Noto Sans Arabic'); font-weight: 400; }
+@font-face { font-family: RGArabic; src: local('Noto Sans Arabic'); font-weight: 700; }
+.fa { font-family: RGArabic, 'Noto Sans Arabic', Tahoma, sans-serif; font-weight: 700; }
+.en { font-family: RGInter, Inter, 'DejaVu Sans', sans-serif; font-weight: 700; }
+.micro { font-family: RGInter, Inter, 'DejaVu Sans', sans-serif; font-weight: 500; }
+</style><rect width="1600" height="1130" fill="#F4F2EC"/><text x="90" y="85" class="en" font-size="24" letter-spacing="5" fill="#182B3A">ROAD GOSTAR / BRAND STANDARDS</text><text x="90" y="155" class="en" font-size="34" letter-spacing="3" fill="#182B3A">BRAND IDENTITY</text><text x="90" y="202" class="micro" font-size="20" letter-spacing="2" fill="#344B5C">VISUAL IDENTITY / CONCEPT B — ARCHITECTURAL INFRASTRUCTURE</text><path d="M90 230 H1510" stroke="#D6D9D8" stroke-width="2"/><rect x="90" y="275" width="1420" height="510" rx="12" fill="#FFFFFF"/><g transform="translate(135 305) scale(.78)"><g id="road-gostar-mark">
+      <path d="M94 266 L300 111 L506 266" fill="none" stroke="#182B3A" stroke-width="24" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M94 266 V414 M506 266 V414" fill="none" stroke="#182B3A" stroke-width="24" stroke-linecap="square"/>
+      <path d="M94 266 L300 111" fill="none" stroke="#B68A45" stroke-width="10" stroke-linecap="square"/>
+    
+      <path d="M145 326 V244 L190 211 V326 Z" fill="#344B5C"/>
+      <path d="M207 326 V190 L258 152 V326 Z" fill="#B68A45"/>
+      <path d="M277 326 V216 L323 181 V326 Z" fill="#182B3A"/>
+      <path d="M342 326 V246 L385 214 V326 Z" fill="#344B5C"/>
+      <path d="M402 326 V274 L439 247 V326 Z" fill="#182B3A"/>
+    
+      <path d="M330 389 C365 408 407 450 520 529 L450 554 C384 504 337 459 296 419 Z" fill="#344B5C" stroke="#B68A45" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M341 409 C380 439 426 484 480 525" fill="none" stroke="#F4F2EC" stroke-width="7" stroke-linecap="round" stroke-dasharray="17 18"/>
+    <text x="292" y="420" text-anchor="middle" class="en" font-size="150" letter-spacing="-10" fill="#182B3A">RG</text></g></g><text class="fa" x="1110" y="490" text-anchor="middle" font-size="95" fill="#182B3A" direction="rtl" unicode-bidi="bidi-override">راد گستر</text><path d="M800 560 H920 M1300 560 H1420" stroke="#B68A45" stroke-width="4"/><text class="en" x="1110" y="582" text-anchor="middle" font-size="42" letter-spacing="12" fill="#182B3A">ROAD GOSTAR</text><text x="115" y="745" class="micro" font-size="16" letter-spacing="3" fill="#344B5C">PRIMARY HORIZONTAL SIGNATURE</text><text x="100" y="865" class="micro" font-size="24" fill="#182B3A">A unified mark for architecture, construction and infrastructure.</text><text x="100" y="915" class="micro" font-size="18" fill="#344B5C">The gateway represents built form; the skyline signals development; the roadway expresses movement and connectivity.</text><rect x="100" y="960" width="28" height="28" rx="14" fill="#182B3A"/><text x="145" y="981" class="micro" font-size="18" fill="#182B3A">Architectural Navy</text><rect x="385" y="960" width="28" height="28" rx="14" fill="#B68A45"/><text x="430" y="981" class="micro" font-size="18" fill="#182B3A">Bronze Gold</text><rect x="640" y="960" width="28" height="28" rx="14" fill="#344B5C"/><text x="685" y="981" class="micro" font-size="18" fill="#182B3A">Steel Blue</text><path d="M90 1060 H1510" stroke="#D6D9D8" stroke-width="2"/><text x="90" y="1095" class="micro" font-size="14" letter-spacing="3" fill="#344B5C">ROAD GOSTAR • IDENTITY SYSTEM</text><text x="1510" y="1095" class="en" font-size="16" text-anchor="end" fill="#182B3A">01 / 05</text></svg>

@@ -1,0 +1,65 @@
+{
+  "brand": "ROAD GOSTAR",
+  "colors": [
+    {
+      "name": "Architectural Navy",
+      "role": "Primary brand / structural foundation",
+      "hex": "#182B3A",
+      "rgb": [
+        24,
+        43,
+        58
+      ]
+    },
+    {
+      "name": "Bronze Gold",
+      "role": "Accent / prestige detail",
+      "hex": "#B68A45",
+      "rgb": [
+        182,
+        138,
+        69
+      ]
+    },
+    {
+      "name": "Steel Blue",
+      "role": "Secondary / infrastructure surfaces",
+      "hex": "#344B5C",
+      "rgb": [
+        52,
+        75,
+        92
+      ]
+    },
+    {
+      "name": "Structural Silver",
+      "role": "Secondary neutral / reversed elements",
+      "hex": "#D6D9D8",
+      "rgb": [
+        214,
+        217,
+        216
+      ]
+    },
+    {
+      "name": "Warm Ivory",
+      "role": "Light background",
+      "hex": "#F4F2EC",
+      "rgb": [
+        244,
+        242,
+        236
+      ]
+    },
+    {
+      "name": "Industrial Black",
+      "role": "One-colour print / body text",
+      "hex": "#101820",
+      "rgb": [
+        16,
+        24,
+        32
+      ]
+    }
+  ]
+}

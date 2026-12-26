@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1800" height="500" viewBox="0 0 1800 500"><style>
+@font-face { font-family: RGInter; src: local('Inter'); font-weight: 400; }
+@font-face { font-family: RGInter; src: local('Inter'); font-weight: 700; }
+@font-face { font-family: RGArabic; src: local('Noto Sans Arabic'); font-weight: 400; }
+@font-face { font-family: RGArabic; src: local('Noto Sans Arabic'); font-weight: 700; }
+.fa { font-family: RGArabic, 'Noto Sans Arabic', Tahoma, sans-serif; font-weight: 700; }
+.en { font-family: RGInter, Inter, 'DejaVu Sans', sans-serif; font-weight: 700; }
+.micro { font-family: RGInter, Inter, 'DejaVu Sans', sans-serif; font-weight: 500; }
+</style>
+<text class="fa" x="900" y="300" text-anchor="middle" font-size="105" fill="#182B3A" direction="rtl" unicode-bidi="bidi-override">راد گستر</text>
+<path d="M545 380 H690 M1110 380 H1255" stroke="#B68A45" stroke-width="4"/>
+<text class="en" x="900" y="395" text-anchor="middle" font-size="43" letter-spacing="13" fill="#182B3A">ROAD GOSTAR</text></svg>

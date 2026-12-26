@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512"><style>
+@font-face { font-family: RGInter; src: local('Inter'); font-weight: 400; }
+@font-face { font-family: RGInter; src: local('Inter'); font-weight: 700; }
+@font-face { font-family: RGArabic; src: local('Noto Sans Arabic'); font-weight: 400; }
+@font-face { font-family: RGArabic; src: local('Noto Sans Arabic'); font-weight: 700; }
+.fa { font-family: RGArabic, 'Noto Sans Arabic', Tahoma, sans-serif; font-weight: 700; }
+.en { font-family: RGInter, Inter, 'DejaVu Sans', sans-serif; font-weight: 700; }
+.micro { font-family: RGInter, Inter, 'DejaVu Sans', sans-serif; font-weight: 500; }
+</style>
+<rect x="0" y="0" width="512" height="512" rx="86" fill="#182B3A"/>
+<g transform="translate(4 -4) scale(.82)">
+<path d="M94 266 L300 111 L506 266 M94 266 V414 M506 266 V414" fill="none" stroke="#FFFFFF" stroke-width="29" stroke-linecap="square" stroke-linejoin="miter"/>
+<path d="M94 266 L300 111" fill="none" stroke="#B68A45" stroke-width="12"/>
+<path d="M200 320 V210 L258 166 V320 Z M285 320 V210 L342 166 V320 Z M370 320 V255 L420 220 V320 Z" fill="#D6D9D8"/>
+<text class="en" x="300" y="430" text-anchor="middle" font-size="150" letter-spacing="-10" fill="#FFFFFF">RG</text>
+</g></svg>

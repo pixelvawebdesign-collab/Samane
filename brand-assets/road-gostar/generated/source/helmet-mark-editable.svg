@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="580" viewBox="0 0 600 580"><style>
+@font-face { font-family: RGInter; src: local('Inter'); font-weight: 400; }
+@font-face { font-family: RGInter; src: local('Inter'); font-weight: 700; }
+@font-face { font-family: RGArabic; src: local('Noto Sans Arabic'); font-weight: 400; }
+@font-face { font-family: RGArabic; src: local('Noto Sans Arabic'); font-weight: 700; }
+.fa { font-family: RGArabic, 'Noto Sans Arabic', Tahoma, sans-serif; font-weight: 700; }
+.en { font-family: RGInter, Inter, 'DejaVu Sans', sans-serif; font-weight: 700; }
+.micro { font-family: RGInter, Inter, 'DejaVu Sans', sans-serif; font-weight: 500; }
+</style><g transform="translate(0 0) scale(1)"><g id="road-gostar-mark">
+      <path d="M94 266 L300 111 L506 266" fill="none" stroke="#182B3A" stroke-width="24" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M94 266 V414 M506 266 V414" fill="none" stroke="#182B3A" stroke-width="24" stroke-linecap="square"/>
+      <path d="M94 266 L300 111" fill="none" stroke="#182B3A" stroke-width="10" stroke-linecap="square"/>
+    <path d="M165 328 V244 L215 207 V328 Z M232 328 V166 L288 124 V328 Z M305 328 V212 L360 170 V328 Z M378 328 V256 L428 220 V328 Z" fill="#182B3A"/><path d="M318 397 C368 430 422 479 510 540 L445 555 C390 510 339 462 296 422 Z" fill="#182B3A"/><text x="292" y="420" text-anchor="middle" class="en" font-size="150" letter-spacing="-10" fill="#182B3A">RG</text></g></g></svg>
